@@ -1,0 +1,40 @@
+<h1 class="text-2xl font-bold mb-6 text-center"><%= @game_session.name %></h1>
+
+<!-- Wrap everything inside the Stimulus controller -->
+<div
+  data-controller="move"
+  data-move-url-value="<%= move_game_session_path(@game_session) %>"
+  class="flex gap-12 items-start"
+>
+  <!-- GAME GRID -->
+  <div class="grid grid-cols-10 gap-0.5">
+    <% 0.upto(9) do |y| %>
+      <% 0.upto(9) do |x| %>
+        <% tile = @tiles.find { |t| t.x == x && t.y == y } %>
+        <% is_player = @player&.x == x && @player&.y == y %>
+        <% is_enemy = @enemy&.x == x && @enemy&.y == y %>
+
+        <div class="w-6 h-6 text-center text-sm leading-6 border font-mono
+          <%= tile&.tile_type == 'wall' ? 'bg-gray-800 text-white' : 'bg-white text-black' %>">
+          <% if is_player %>
+            🧍
+          <% elsif is_enemy %>
+            👾
+          <% else %>
+            <%= tile&.tile_type == "wall" ? "#" : "." %>
+          <% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <!-- MOVEMENT CONTROLS (optional but useful for touch devices) -->
+  <div class="flex flex-col gap-1">
+    <%= button_to "⬆️", move_game_session_path(@game_session, direction: "north"), method: :post, class: "bg-blue-500 text-white px-3 py-2 rounded" %>
+    <div class="flex gap-1">
+      <%= button_to "⬅️", move_game_session_path(@game_session, direction: "west"), method: :post, class: "bg-blue-500 text-white px-3 py-2 rounded" %>
+      <%= button_to "➡️", move_game_session_path(@game_session, direction: "east"), method: :post, class: "bg-blue-500 text-white px-3 py-2 rounded" %>
+    </div>
+    <%= button_to "⬇️", move_game_session_path(@game_session, direction: "south"), method: :post, class: "bg-blue-500 text-white px-3 py-2 rounded" %>
+  </div>
+</div>
