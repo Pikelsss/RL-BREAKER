@@ -14,27 +14,25 @@
         <% is_player = @player&.x == x && @player&.y == y %>
         <% is_enemy = @enemy&.x == x && @enemy&.y == y %>
 
-        <div class="w-6 h-6 text-center text-sm leading-6 border font-mono
-          <%= tile&.tile_type == 'wall' ? 'bg-gray-800 text-white' : 'bg-white text-black' %>">
+        <div class="w-6 h-6 border relative overflow-hidden
+          <%= tile&.tile_type == 'wall' ? 'bg-gray-800' : 'bg-white' %>">
+          
           <% if is_player %>
-            🧍
+            <img
+              data-role="player"
+              src="<%= asset_path('characters/ShorunNBG.png') %>"
+              alt="Player"
+              class="w-full h-full object-contain transition-transform duration-150 ease-in-out"
+            >
           <% elsif is_enemy %>
             👾
           <% else %>
-            <%= tile&.tile_type == "wall" ? "#" : "." %>
+            <div class="text-center text-sm leading-6 font-mono text-black">
+              <%= tile&.tile_type == "wall" ? "#" : "." %>
+            </div>
           <% end %>
         </div>
       <% end %>
     <% end %>
-  </div>
-
-  <!-- MOVEMENT CONTROLS (optional but useful for touch devices) -->
-  <div class="flex flex-col gap-1">
-    <%= button_to "⬆️", move_game_session_path(@game_session, direction: "north"), method: :post, class: "bg-blue-500 text-white px-3 py-2 rounded" %>
-    <div class="flex gap-1">
-      <%= button_to "⬅️", move_game_session_path(@game_session, direction: "west"), method: :post, class: "bg-blue-500 text-white px-3 py-2 rounded" %>
-      <%= button_to "➡️", move_game_session_path(@game_session, direction: "east"), method: :post, class: "bg-blue-500 text-white px-3 py-2 rounded" %>
-    </div>
-    <%= button_to "⬇️", move_game_session_path(@game_session, direction: "south"), method: :post, class: "bg-blue-500 text-white px-3 py-2 rounded" %>
   </div>
 </div>
